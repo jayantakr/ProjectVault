@@ -1,0 +1,257 @@
+import { useEffect, useState } from "react"
+import axios from "axios"
+import Sidebar from "../components/Sidebar"
+
+function Documents(){
+
+const [documents,setDocuments] = useState([])
+const [keyword,setKeyword] = useState("")
+const [editId,setEditId] = useState(null)
+const [editTitle,setEditTitle] = useState("")
+const [editDescription,setEditDescription] = useState("")
+
+useEffect(()=>{
+
+fetchDocuments()
+
+},[])
+
+const fetchDocuments = async()=>{
+
+const response = await axios.get(
+"http://localhost:5000/api/document/all"
+)
+
+setDocuments(response.data)
+
+}
+
+const searchDoc = async()=>{
+
+try{
+
+const response = await axios.get(
+`http://localhost:5000/api/document/search?keyword=${keyword}`
+)
+
+setDocuments(response.data)
+
+}
+catch(error){
+
+console.log(error)
+
+}
+
+}
+
+const deleteDoc = async(id)=>{
+
+try{
+
+await axios.delete(
+`http://localhost:5000/api/document/delete/${id}`
+)
+
+alert("Document Deleted Successfully")
+
+fetchDocuments()
+
+}
+catch(error){
+
+console.log(error)
+
+}
+
+}
+
+const updateDoc = async()=>{
+
+try{
+
+await axios.put(
+
+`http://localhost:5000/api/document/update/${editId}`,
+
+{
+title:editTitle,
+description:editDescription
+}
+
+)
+
+alert("Document Updated Successfully")
+
+setEditId(null)
+
+fetchDocuments()
+
+}
+catch(error){
+
+console.log(error)
+
+}
+
+}
+
+return(
+
+<div className="flex">
+
+<Sidebar/>
+
+<div className="flex-1 bg-slate-950 min-h-screen p-10">
+
+<h1 className="text-white text-4xl font-bold mb-8">
+
+All Documents
+
+</h1>
+
+<div className="flex gap-4 mb-8">
+
+<input
+type="text"
+placeholder="Search documents"
+value={keyword}
+onChange={(e)=>setKeyword(e.target.value)}
+className="p-3 rounded w-[300px]"
+/>
+
+<button
+onClick={searchDoc}
+className="bg-blue-600 text-white px-6 rounded"
+>
+
+Search
+
+</button>
+
+</div>
+
+<div className="space-y-5">
+
+{
+
+documents.map((doc)=>(
+
+<div
+key={doc._id}
+className="bg-slate-800 p-6 rounded-xl"
+>
+
+<h2 className="text-white text-2xl">
+
+{doc.title}
+
+</h2>
+
+<p className="text-gray-400 mt-2 mb-5">
+
+{doc.description}
+
+</p>
+
+{
+
+editId===doc._id && (
+
+<div className="mb-5">
+
+<input
+type="text"
+value={editTitle}
+onChange={(e)=>setEditTitle(e.target.value)}
+className="p-3 rounded bg-white text-black w-full mb-3"
+/>
+
+<textarea
+value={editDescription}
+onChange={(e)=>
+setEditDescription(e.target.value)
+}
+className="p-3 rounded bg-white text-black w-full"
+></textarea>
+
+<button
+onClick={updateDoc}
+className="bg-lime-400 text-black font-bold px-5 py-2 rounded mt-4"
+>
+
+Save Update
+
+</button>
+
+</div>
+
+)
+
+}
+
+<div className="flex gap-4">
+
+<a
+href={`http://localhost:5000/uploads/${doc.file}`}
+target="_blank"
+className="bg-green-600 text-white px-5 py-2 rounded"
+>
+
+View
+
+</a>
+
+<a
+href={`http://localhost:5000/uploads/${doc.file}`}
+download
+className="bg-blue-600 text-white px-5 py-2 rounded"
+>
+
+Download
+
+</a>
+
+<button
+onClick={()=>{
+
+setEditId(doc._id)
+setEditTitle(doc.title)
+setEditDescription(doc.description)
+
+}}
+className="bg-white text-black font-bold px-5 py-2 rounded"
+>
+
+Edit
+
+</button>
+
+<button
+onClick={()=>deleteDoc(doc._id)}
+className="bg-red-600 text-white px-5 py-2 rounded"
+>
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+))
+
+}
+
+</div>
+
+</div>
+
+</div>
+
+)
+
+}
+
+export default Documents

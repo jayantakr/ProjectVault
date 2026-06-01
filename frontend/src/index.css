@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+body{
+
+margin:0;
+padding:0;
+
+background:
+linear-gradient(
+135deg,
+#020617 0%,
+#0f172a 35%,
+#111827 70%,
+#1e293b 100%
+);
+
+min-height:100vh;
+
+font-family:sans-serif;
+
+}
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:-200px;
+left:-200px;
+
+width:600px;
+height:600px;
+
+background:
+
+radial-gradient(
+circle,
+rgba(59,130,246,0.35),
+transparent 70%
+);
+
+z-index:-1;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+bottom:-200px;
+right:-200px;
+
+width:600px;
+height:600px;
+
+background:
+
+radial-gradient(
+circle,
+rgba(168,85,247,0.25),
+transparent 70%
+);
+
+z-index:-1;
+
+}
