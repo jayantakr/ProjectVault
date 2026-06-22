@@ -18,6 +18,11 @@ password: {
   required: true
 },
 
+avatar:{
+type:String,
+default:""
+},
+
 role:{
 
 type:String,

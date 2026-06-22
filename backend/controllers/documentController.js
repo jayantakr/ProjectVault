@@ -1,10 +1,43 @@
 const Document = require("../models/Document")
+const User = require("../models/User")
 
 const uploadDocument = async(req,res)=>{
 
 try{
 
-const {title,description} = req.body
+const { title, description } = req.body
+
+console.log(req.file)
+
+if(!title){
+
+return res.status(400).json({
+
+message:"Please Enter Document Title"
+
+})
+
+}
+
+if(!description){
+
+return res.status(400).json({
+
+message:"Please Enter Description"
+
+})
+
+}
+
+if(!req.file){
+
+return res.status(400).json({
+
+message:"Please Select A File"
+
+})
+
+}
 
 const file = req.file.filename
 
@@ -130,9 +163,13 @@ try{
 const totalDocuments =
 await Document.countDocuments()
 
+const totalUsers =
+await User.countDocuments()
+
 res.status(200).json({
 
-totalDocuments
+totalDocuments,
+totalUsers
 
 })
 

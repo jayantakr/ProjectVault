@@ -1,10 +1,19 @@
 import { Navigate } from "react-router-dom"
+import { toast } from "react-toastify"
 
-function ProtectedRoute({children}){
+function ProtectedRoute({ children }) {
 
-const token = localStorage.getItem("token")
+  const token = localStorage.getItem("token")
 
-return token ? children : <Navigate to="/login" />
+  if (!token) {
+
+    toast.error("Please Login First")
+
+    return <Navigate to="/login" />
+
+  }
+
+  return children
 
 }
 

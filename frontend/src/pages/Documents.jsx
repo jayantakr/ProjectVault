@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
 import Sidebar from "../components/Sidebar"
+import { toast } from "react-toastify"
 
 function Documents(){
 
@@ -47,13 +48,24 @@ console.log(error)
 
 const deleteDoc = async(id)=>{
 
+const confirmDelete =
+window.confirm(
+"Are you sure you want to delete this document?"
+)
+
+if(!confirmDelete){
+
+return
+
+}
+
 try{
 
 await axios.delete(
 `http://localhost:5000/api/document/delete/${id}`
 )
 
-alert("Document Deleted Successfully")
+toast.success("Document Deleted Successfully")
 
 fetchDocuments()
 
@@ -81,7 +93,7 @@ description:editDescription
 
 )
 
-alert("Document Updated Successfully")
+toast.success("Document Updated Successfully")
 
 setEditId(null)
 
@@ -144,7 +156,7 @@ className="bg-slate-800 p-6 rounded-xl"
 
 <h2 className="text-white text-2xl">
 
-{doc.title}
+📄 {doc.title}
 
 </h2>
 
@@ -195,10 +207,11 @@ Save Update
 <a
 href={`http://localhost:5000/uploads/${doc.file}`}
 target="_blank"
-className="bg-green-600 text-white px-5 py-2 rounded"
+rel="noreferrer"
+className="bg-green-600 text-white px-4 py-2 rounded"
 >
 
-View
+View Document
 
 </a>
 
