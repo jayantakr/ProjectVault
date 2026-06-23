@@ -4,6 +4,8 @@ const router = express.Router()
 
 const multer = require("multer")
 
+const { protect } = require("../middleware/authMiddleware")
+
 const {
 
 uploadDocument,
@@ -41,6 +43,8 @@ router.post(
 
 "/upload",
 
+protect,
+
 upload.single("file"),
 
 uploadDocument
@@ -48,26 +52,32 @@ uploadDocument
 )
 router.get(
 "/all",
+protect,
 getDocuments
 )
 
 router.delete(
 "/delete/:id",
+protect,
 deleteDocument
 )
 
 router.get(
 "/search",
+protect,
 searchDocuments
 )
 
+
 router.get(
 "/stats",
+protect,
 dashboardStats
 )
 
 router.put(
 "/update/:id",
+protect,
 updateDocument
 )
 module.exports = router

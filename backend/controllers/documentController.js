@@ -46,7 +46,8 @@ await Document.create({
 
 title,
 description,
-file
+file,
+user:req.user.id
 
 })
 
@@ -76,8 +77,11 @@ const getDocuments = async(req,res)=>{
 
 try{
 
-const documents =
-await Document.find()
+const documents = await Document.find({
+
+user:req.user.id
+
+})
 
 res.status(200).json(documents)
 
@@ -86,20 +90,25 @@ res.status(200).json(documents)
 catch(error){
 
 res.status(500).json({
+
 message:error.message
+
 })
 
 }
 
 }
-
 const deleteDocument = async(req,res)=>{
 
 try{
 
-await Document.findByIdAndDelete(
-req.params.id
-)
+await Document.findOneAndDelete({
+
+_id:req.params.id,
+
+user:req.user.id
+
+})
 
 res.status(200).json({
 
@@ -129,6 +138,8 @@ req.query.keyword
 
 const documents =
 await Document.find({
+
+user:req.user.id,
 
 title:{
 $regex:keyword,
@@ -161,7 +172,11 @@ async(req,res)=>{
 try{
 
 const totalDocuments =
-await Document.countDocuments()
+await Document.countDocuments({
+
+user:req.user.id
+
+})
 
 const totalUsers =
 await User.countDocuments()
@@ -196,9 +211,11 @@ const {title,description}
 req.body
 
 const updatedDocument =
-await Document.findByIdAndUpdate(
-
-req.params.id,
+await Document.findOneAndUpdate(
+{
+_id:req.params.id,
+user:req.user.id
+},
 
 {
 title,

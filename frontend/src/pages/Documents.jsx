@@ -19,11 +19,31 @@ fetchDocuments()
 
 const fetchDocuments = async()=>{
 
+try{
+
+const token = localStorage.getItem("token")
+
 const response = await axios.get(
-"http://localhost:5000/api/document/all"
+
+"http://localhost:5000/api/document/all",
+
+{
+headers:{
+Authorization:token
+}
+}
+
 )
 
 setDocuments(response.data)
+
+}
+
+catch(error){
+
+console.log(error)
+
+}
 
 }
 
@@ -31,8 +51,18 @@ const searchDoc = async()=>{
 
 try{
 
+const token = localStorage.getItem("token")
+
 const response = await axios.get(
-`http://localhost:5000/api/document/search?keyword=${keyword}`
+
+`http://localhost:5000/api/document/search?keyword=${keyword}`,
+
+{
+headers:{
+Authorization:token
+}
+}
+
 )
 
 setDocuments(response.data)
@@ -61,10 +91,19 @@ return
 
 try{
 
-await axios.delete(
-`http://localhost:5000/api/document/delete/${id}`
-)
+const token = localStorage.getItem("token")
 
+await axios.delete(
+
+`http://localhost:5000/api/document/delete/${id}`,
+
+{
+headers:{
+Authorization:token
+}
+}
+
+)
 toast.success("Document Deleted Successfully")
 
 fetchDocuments()
@@ -82,6 +121,8 @@ const updateDoc = async()=>{
 
 try{
 
+const token = localStorage.getItem("token")
+
 await axios.put(
 
 `http://localhost:5000/api/document/update/${editId}`,
@@ -89,6 +130,12 @@ await axios.put(
 {
 title:editTitle,
 description:editDescription
+},
+
+{
+headers:{
+Authorization:token
+}
 }
 
 )
@@ -122,23 +169,41 @@ All Documents
 
 </h1>
 
-<div className="flex gap-4 mb-8">
+<div className="flex gap-4 mb-8 items-center">
 
 <input
 type="text"
-placeholder="Search documents"
+placeholder="Search Documents..."
 value={keyword}
 onChange={(e)=>setKeyword(e.target.value)}
-className="p-3 rounded w-[300px]"
+className="
+bg-slate-800
+border
+border-slate-600
+text-white
+placeholder-gray-400
+p-3
+rounded-lg
+w-[350px]
+focus:outline-none
+focus:border-blue-500
+"
 />
 
 <button
 onClick={searchDoc}
-className="bg-blue-600 text-white px-6 rounded"
+className="
+bg-blue-600
+hover:bg-blue-700
+text-white
+font-semibold
+px-6
+py-3
+rounded-lg
+transition
+"
 >
-
 Search
-
 </button>
 
 </div>

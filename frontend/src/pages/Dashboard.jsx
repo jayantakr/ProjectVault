@@ -24,9 +24,17 @@ const fetchStats = async()=>{
 
 try{
 
+const token = localStorage.getItem("token")
+
 const response = await axios.get(
 
-"http://localhost:5000/api/document/stats"
+"http://localhost:5000/api/document/stats",
+
+{
+headers:{
+Authorization:token
+}
+}
 
 )
 
@@ -46,9 +54,17 @@ const fetchDocuments = async()=>{
 
 try{
 
+const token = localStorage.getItem("token")
+
 const response = await axios.get(
 
-"http://localhost:5000/api/document/all"
+"http://localhost:5000/api/document/all",
+
+{
+headers:{
+Authorization:token
+}
+}
 
 )
 
